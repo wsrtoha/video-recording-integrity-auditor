@@ -1,0 +1,13 @@
+flowchart LR
+    cli["cli: arguments must be exactly audit"] -->|other arguments| usage["USAGE, exit 2, input not read"]
+    cli --> read["boundedio: read at most 8193 bytes"]
+    read --> decode["strictjson: one strict JSON document, at most 4 levels"]
+    decode --> schema["schema: closed streams, keep and segments"]
+    schema --> audit["audit: reference schedule, retention cutoff, timestamps, SHA-256 of reference and submitted bytes"]
+    ref["reference: slot s is 60*s to 60*(s+1), bytes are stream letter, s, 255 - s"] --> audit
+    audit --> render["render: one sorted JSON line, CLEAN exit 0 or FINDINGS exit 1"]
+    read -->|over 8192 bytes| invalid["INVALID, exit 2"]
+    decode -->|not strict JSON| invalid
+    schema -->|outside the schema| invalid
+    cli -.->|read or write failure| ioerr["IO_ERROR, exit 3"]
+    cli -.->|Ctrl-C| stop["exit 130, no output"]

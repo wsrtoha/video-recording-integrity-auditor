@@ -1,0 +1,192 @@
+{
+  "command": "python -B -m recording_audit audit",
+  "counts": {
+    "checks": {
+      "FAIL": 0,
+      "PASS": 8
+    },
+    "statuses": {
+      "CLEAN": 2,
+      "FINDINGS": 6
+    }
+  },
+  "limitations": [
+    {
+      "id": "invented-data-only",
+      "text": "Every stream, slot, time and byte is invented. Nothing here reads video or describes a real system."
+    },
+    {
+      "id": "fixture-equality-only",
+      "text": "SHA-256 compares two short byte strings. It shows fixture equality, not authenticity or integrity of media."
+    },
+    {
+      "id": "relative-time-only",
+      "text": "Times are relative seconds on a fixed six-minute timeline. No clock, time zone or real schedule is used."
+    }
+  ],
+  "scenarios": [
+    {
+      "answer": {
+        "expected": 2,
+        "findings": [],
+        "status": "CLEAN",
+        "verified": 2
+      },
+      "check": "PASS",
+      "exit": 0,
+      "id": "T01",
+      "label": "Two retained slots, both healthy",
+      "note": "",
+      "status": "CLEAN"
+    },
+    {
+      "answer": {
+        "expected": 2,
+        "findings": [
+          {
+            "code": "GAP",
+            "slot": 4,
+            "stream": "A"
+          }
+        ],
+        "status": "FINDINGS",
+        "verified": 1
+      },
+      "check": "PASS",
+      "exit": 1,
+      "id": "T02",
+      "label": "A retained slot is missing",
+      "note": "",
+      "status": "FINDINGS"
+    },
+    {
+      "answer": {
+        "expected": 2,
+        "findings": [
+          {
+            "code": "RETENTION",
+            "slot": 3,
+            "stream": "A"
+          }
+        ],
+        "status": "FINDINGS",
+        "verified": 2
+      },
+      "check": "PASS",
+      "exit": 1,
+      "id": "T03",
+      "label": "An expired slot is still present",
+      "note": "",
+      "status": "FINDINGS"
+    },
+    {
+      "answer": {
+        "expected": 2,
+        "findings": [
+          {
+            "code": "TIMESTAMP",
+            "slot": 5,
+            "stream": "A"
+          }
+        ],
+        "status": "FINDINGS",
+        "verified": 1
+      },
+      "check": "PASS",
+      "exit": 1,
+      "id": "T04",
+      "label": "A segment ends one second early",
+      "note": "",
+      "status": "FINDINGS"
+    },
+    {
+      "answer": {
+        "expected": 2,
+        "findings": [
+          {
+            "code": "HASH_MISMATCH",
+            "slot": 4,
+            "stream": "A"
+          }
+        ],
+        "status": "FINDINGS",
+        "verified": 1
+      },
+      "check": "PASS",
+      "exit": 1,
+      "id": "T05",
+      "label": "Bytes reordered in a retained slot",
+      "note": "",
+      "status": "FINDINGS"
+    },
+    {
+      "answer": {
+        "expected": 6,
+        "findings": [
+          {
+            "code": "RETENTION",
+            "slot": 1,
+            "stream": "A"
+          },
+          {
+            "code": "GAP",
+            "slot": 5,
+            "stream": "A"
+          },
+          {
+            "code": "TIMESTAMP",
+            "slot": 3,
+            "stream": "B"
+          },
+          {
+            "code": "HASH_MISMATCH",
+            "slot": 3,
+            "stream": "B"
+          }
+        ],
+        "status": "FINDINGS",
+        "verified": 4
+      },
+      "check": "PASS",
+      "exit": 1,
+      "id": "T06",
+      "label": "Expiry, gap, timestamp and bytes together",
+      "note": "",
+      "status": "FINDINGS"
+    },
+    {
+      "answer": {
+        "expected": 12,
+        "findings": [],
+        "status": "CLEAN",
+        "verified": 12
+      },
+      "check": "PASS",
+      "exit": 0,
+      "id": "T07",
+      "label": "Full retention, twelve healthy slots",
+      "note": "",
+      "status": "CLEAN"
+    },
+    {
+      "answer": {
+        "expected": 1,
+        "findings": [
+          {
+            "code": "GAP",
+            "slot": 5,
+            "stream": "B"
+          }
+        ],
+        "status": "FINDINGS",
+        "verified": 0
+      },
+      "check": "PASS",
+      "exit": 1,
+      "id": "T08",
+      "label": "Nothing recorded for the one retained slot",
+      "note": "",
+      "status": "FINDINGS"
+    }
+  ]
+}

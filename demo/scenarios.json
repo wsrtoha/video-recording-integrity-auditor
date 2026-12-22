@@ -1,0 +1,58 @@
+[
+  {
+    "id": "T01",
+    "label": "Two retained slots, both healthy",
+    "input": "demo/inputs/T01.json",
+    "expect_exit": 0,
+    "expect_stdout": "{\"expected\":2,\"findings\":[],\"status\":\"CLEAN\",\"verified\":2}\n"
+  },
+  {
+    "id": "T02",
+    "label": "A retained slot is missing",
+    "input": "demo/inputs/T02.json",
+    "expect_exit": 1,
+    "expect_stdout": "{\"expected\":2,\"findings\":[{\"code\":\"GAP\",\"slot\":4,\"stream\":\"A\"}],\"status\":\"FINDINGS\",\"verified\":1}\n"
+  },
+  {
+    "id": "T03",
+    "label": "An expired slot is still present",
+    "input": "demo/inputs/T03.json",
+    "expect_exit": 1,
+    "expect_stdout": "{\"expected\":2,\"findings\":[{\"code\":\"RETENTION\",\"slot\":3,\"stream\":\"A\"}],\"status\":\"FINDINGS\",\"verified\":2}\n"
+  },
+  {
+    "id": "T04",
+    "label": "A segment ends one second early",
+    "input": "demo/inputs/T04.json",
+    "expect_exit": 1,
+    "expect_stdout": "{\"expected\":2,\"findings\":[{\"code\":\"TIMESTAMP\",\"slot\":5,\"stream\":\"A\"}],\"status\":\"FINDINGS\",\"verified\":1}\n"
+  },
+  {
+    "id": "T05",
+    "label": "Bytes reordered in a retained slot",
+    "input": "demo/inputs/T05.json",
+    "expect_exit": 1,
+    "expect_stdout": "{\"expected\":2,\"findings\":[{\"code\":\"HASH_MISMATCH\",\"slot\":4,\"stream\":\"A\"}],\"status\":\"FINDINGS\",\"verified\":1}\n"
+  },
+  {
+    "id": "T06",
+    "label": "Expiry, gap, timestamp and bytes together",
+    "input": "demo/inputs/T06.json",
+    "expect_exit": 1,
+    "expect_stdout": "{\"expected\":6,\"findings\":[{\"code\":\"RETENTION\",\"slot\":1,\"stream\":\"A\"},{\"code\":\"GAP\",\"slot\":5,\"stream\":\"A\"},{\"code\":\"TIMESTAMP\",\"slot\":3,\"stream\":\"B\"},{\"code\":\"HASH_MISMATCH\",\"slot\":3,\"stream\":\"B\"}],\"status\":\"FINDINGS\",\"verified\":4}\n"
+  },
+  {
+    "id": "T07",
+    "label": "Full retention, twelve healthy slots",
+    "input": "demo/inputs/T07.json",
+    "expect_exit": 0,
+    "expect_stdout": "{\"expected\":12,\"findings\":[],\"status\":\"CLEAN\",\"verified\":12}\n"
+  },
+  {
+    "id": "T08",
+    "label": "Nothing recorded for the one retained slot",
+    "input": "demo/inputs/T08.json",
+    "expect_exit": 1,
+    "expect_stdout": "{\"expected\":1,\"findings\":[{\"code\":\"GAP\",\"slot\":5,\"stream\":\"B\"}],\"status\":\"FINDINGS\",\"verified\":0}\n"
+  }
+]
